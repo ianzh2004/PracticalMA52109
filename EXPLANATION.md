@@ -21,3 +21,25 @@ pca = PCA(n_components=2)
 Z_reduced = pca.fit.transform(X_std)
 
 This is because the PCA function by default orders components from most to least important, therefore the argument n_components=2 already takes the 2 principal components, making the argsort line redundant.
+
+
+# Task 4
+## Results 
+| Spread | Mean area per cluster (3 s.f.) |
+|--------|--------------------------------|
+| 0.25 | 1.46 |
+| 0.5 | 5 |
+| 1.0 | 18.1 | 
+| 1.5 | 38.1 |
+| 2.0 | 63.7 |
+| 3.0 | 118 |
+| 4.0 | 177 |
+| 5.0 | 249 |
+
+## Findings
+We can see from the results that mean area per cluster does grow with spread, and in fact doubling the spread roughly quadruples the mean area. This makes sense as area is a 2D quantity and spread is 1D, therefore areaa scales roughly with spread squared. 
+
+When the spread is large, the clusters overlap, so K-means splits the space with straight boundaries. This causes the hulls to "press against" each other, meaning the area keeps growing but at a slower rate, as seen when the curve bends very slightly in the log-log plot. This is because each cluster is "cut-off" by its neighbours.
+
+## Limitations
+Covex hulls are sensitive to outliers, as one extreme point can stretch the polygon. The hull area is also affected by the number of points simulated. We can also see that at small dispersions the error bars are large. This is likely due to occasional failures in the k-means function, which leads to 2 blobs merging into one cluster and producing very large hull areas.
